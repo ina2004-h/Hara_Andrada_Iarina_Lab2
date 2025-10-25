@@ -35,6 +35,22 @@
         <dd class="col-sm-10">
             @(Model.Book.Author != null ? Model.Book.Author.FirstName + " " + Model.Book.Author.LastName : "No author")
         </dd>
+        <dt class="col-sm-2">
+            Categories
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.Book.BookCategories != null && Model.Book.BookCategories.Any())
+            {
+                foreach (var category in Model.Book.BookCategories)
+                {
+                    @category.Category.CategoryName <br />
+                }
+            }
+            else
+            {
+                <span>No categories</span>
+            }
+            </dd>
     </dl>
 </div>
 <div>

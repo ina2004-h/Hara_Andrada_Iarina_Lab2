@@ -31,6 +31,9 @@ namespace Hara_Andrada_Iarina_Lab2.Pages.Books
             Book = await _context.Book
             .Include(b => b.Author)
             .Include(b => b.Publisher)
+            .Include(b => b.BookCategories)
+                .ThenInclude(b => b.Category)
+             .AsTracking()
             .FirstOrDefaultAsync(m => m.ID == id);
             if (Book == null)
             {

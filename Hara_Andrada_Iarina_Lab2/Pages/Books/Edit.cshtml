@@ -15,31 +15,69 @@
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="Book.ID" />
+
             <div class="form-group">
                 <label asp-for="Book.Title" class="control-label"></label>
                 <input asp-for="Book.Title" class="form-control" />
                 <span asp-validation-for="Book.Title" class="text-danger"></span>
             </div>
+
             <div class="form-group">
                 <label asp-for="Book.Price" class="control-label"></label>
                 <input asp-for="Book.Price" class="form-control" />
                 <span asp-validation-for="Book.Price" class="text-danger"></span>
             </div>
+
             <div class="form-group">
-                <label asp-for="Book.PublishingDate" class="control-label"></label>
-                <input asp-for="Book.PublishingDate" class="form-control" />
-                <span asp-validation-for="Book.PublishingDate" class="textdanger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Book.PublisherID" class="control-label">Publisher Name</label>
-                <select asp-for="Book.PublisherID" class="form-control" asp-items="ViewBag.PublisherID">
-                </select>
+                <label asp-for="Book.PublisherID" class="control-label">Publisher</label>
+                @if (ViewBag.PublisherID != null)
+                {
+                    <select asp-for="Book.PublisherID" class="form-control" asp-items="ViewBag.PublisherID"></select>
+                }
+                else
+                {
+                    <select class="form-control"><option>No publishers available</option></select>
+                }
                 <span asp-validation-for="Book.PublisherID" class="text-danger"></span>
             </div>
+
             <div class="form-group">
                 <label asp-for="Book.AuthorID" class="control-label">Author</label>
-                <select asp-for="Book.AuthorID" class="form-control" asp-items="ViewBag.AuthorID"></select>
+                @if (ViewBag.AuthorID != null)
+                {
+                    <select asp-for="Book.AuthorID" class="form-control" asp-items="ViewBag.AuthorID"></select>
+                }
+                else
+                {
+                    <select class="form-control"><option>No authors available</option></select>
+                }
                 <span asp-validation-for="Book.AuthorID" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Categories</label>
+                <div class="table">
+                    <table>
+                        @{
+                            int cnt = 0;
+                            foreach (var cat in Model.AssignedCategoryDataList)
+                            {
+                                if (cnt++ % 3 == 0)
+                                {
+                                    @:</tr><tr>
+                                }
+                                @:<td>
+                                    <input type="checkbox"
+                                           name="selectedCategories"
+                                           value="@cat.CategoryID"
+                                           @(Html.Raw(cat.Assigned ? "checked=\"checked\"" : "")) />
+                                    @cat.CategoryID @: @cat.Name
+                                @:</td>
+                            }
+                            @:</tr>
+                        }
+                    </table>
+                </div>
             </div>
 
             <div class="form-group">
