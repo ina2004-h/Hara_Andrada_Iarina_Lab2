@@ -1,5 +1,6 @@
-﻿using Hara_Andrada_Iarina_Lab2.Models;
-using Hara_Andrada_Iarina_Lab2.Data;
+﻿using Hara_Andrada_Iarina_Lab2.Data;
+using Hara_Andrada_Iarina_Lab2.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -9,6 +10,7 @@ using System.Threading.Tasks;
 
 namespace Hara_Andrada_Iarina_Lab2.Pages.Books
 {
+    [Authorize(Roles = "Admin")]
     public class EditModel : BookCategoriesPageModel
     {
         private readonly Hara_Andrada_Iarina_Lab2.Data.Hara_Andrada_Iarina_Lab2Context _context;
